@@ -1,50 +1,120 @@
-# Riley & Parker's 5th Birthday: Invitation + RSVP
+# Apple TV Remote for an Android tablet
 
-Two pages:
+A full-screen remote for the Apple TV, built for a tablet:
 
-- `invite.html`: the 5×7 printable invitation with a QR code.
-- `index.html`: the RSVP page the QR code opens (name, phone, email, yes/no).
+- Touchpad: swipe to move, tap to select, press and hold for menus. Or switch to a button D-pad.
+- One-tap tiles for Netflix, Apple TV, Disney+, Fibe TV, Prime Video and TSN.
+- Play/pause, skip ±10 s, volume, power, Control Center, recent apps.
+- Now playing: title, artwork and progress.
+- Type on the TV from the tablet keyboard. When the TV opens a search box, the keyboard pops up on its own.
+- Voice: tap **Ask** and say what you want.
 
-Party details live in `config.js`. Change them there and both pages update. The QR code is built from `siteUrl` in the same file.
+## How it works
 
-## 1. Fill in the missing details
+Android can't talk to an Apple TV directly from a web page. A small Python server does that part, using [pyatv](https://pyatv.dev) (the same protocols the iPhone remote uses). The tablet app is a web page that the server hosts.
 
-Open `config.js` to check or change:
+```
+Tablet (Chrome)  ──►  remote server (Python + pyatv)  ──►  Apple TV
+```
 
-- `location`, `address` and `mapUrl`: the venue (Jumbaloo Ridgeway). The RSVP page links the venue name to Google Maps.
-- `waiverUrl`: the Jumbaloo waiver. The RSVP page shows a button for it; leave blank to hide.
-- `rsvpBy` (optional): a reply-by date.
+The server can run on the tablet itself (option A) or on any always-on computer at home (option B).
 
-## 2. Put the site online (GitHub Pages)
+## Option A: run everything on the tablet (recommended)
 
-This repo is private. GitHub Pages on a private repo needs a paid GitHub plan. Two options:
+Voice works out of the box here, because Chrome trusts `localhost`.
 
-- Make the repo public (Settings > General > Danger Zone > Change visibility). RSVP answers are not stored here, so nothing private is exposed beyond what's on the invitation.
-- Or keep it private and host the folder on Netlify or Cloudflare Pages (free) instead. Then update `siteUrl`.
+1. Install **Termux** and **Termux:Boot** from F-Droid (the Play Store version of Termux is outdated).
+2. In Termux:
+   ```
+   pkg install -y git
+   git clone https://github.com/rkunka31/birthday-invite.git remote
+   cd remote
+   bash scripts/termux-setup.sh
+   bash scripts/start.sh
+   ```
+   The first setup compiles some libraries and can take 10–20 minutes.
+   This repo is private, so `git clone` asks for your GitHub username and a [personal access token](https://github.com/settings/tokens) as the password.
+3. Open Chrome and go to `http://localhost:8080`.
+4. Chrome menu (⋮) › **Add to Home screen** › **Install**. The remote now opens full screen from its own icon.
+5. Open Termux:Boot once so the server starts whenever the tablet restarts.
+6. In Android Settings › Apps › Termux › Battery, choose **Unrestricted** so Android doesn't stop the server.
 
-To turn on Pages: Settings > Pages > Source: "Deploy from a branch" > `main` / root. The site will be at `https://rkunka31.github.io/birthday-invite/`.
+## Option B: run the server on a home computer
 
-## 3. Connect the RSVP form to a Google Sheet
+Use a Mac, PC or Raspberry Pi that stays on, on the same network as the Apple TV.
 
-1. Create a new Google Sheet (e.g. "Birthday RSVPs").
-2. Extensions > Apps Script. Delete the sample code and paste in `apps-script/Code.gs`.
-   Optional: put your email in `NOTIFY_EMAIL` to get an email for each reply.
-3. Deploy > New deployment > type "Web app".
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-4. Approve the permissions prompt. Copy the Web app URL (ends in `/exec`).
-5. Paste it into `rsvpEndpoint` in `config.js` and push.
+```
+git clone https://github.com/rkunka31/birthday-invite.git remote
+cd remote
+python3 -m pip install -r requirements.txt
+python3 -m remote --host 0.0.0.0
+```
 
-Replies appear in an "RSVPs" tab with a timestamp. Test it once yourself and delete the row.
+On the tablet, open `http://<computer's IP>:8080`.
 
-## 4. Print or share the invitation
+Chrome only allows the microphone on secure pages, so voice needs one extra step here:
+open `chrome://flags/#unsafely-treat-insecure-origin-as-secure` on the tablet, add `http://<computer's IP>:8080`, set it to **Enabled** and restart Chrome.
+Without this, the **Ask** button still works: it opens a text box, and you can tap the mic on the Android keyboard to dictate.
 
-Open `invite.html` on the live site and press **Print / Save PDF**. It's sized for a 5×7 card with no margins. Scan the QR code with your phone before printing to check it opens the RSVP page.
+## Pair with the Apple TV (one time)
 
-## Themes
+1. Turn on the Apple TV and leave it on the Home screen.
+2. On the Apple TV: Settings › AirPlay and HomeKit › Allow Access › **Anyone on the Same Network** (or **Everyone**).
+3. In the remote, tap the gear › **Search**. Tap your Apple TV › **Pair**.
+4. Type the 4-digit code shown on the TV. Newer Apple TVs ask for two codes in a row (one for remote control, one for app launching).
 
-The look is controlled by a theme folder in `themes/`. Two exist: `default` (primary colours) and `pink` (in use). To add one (Bluey, princesses, etc.) see `themes/README.md`. Preview a theme with `?theme=name` on either page.
+If search finds nothing, Android may be blocking network discovery. Type the Apple TV's IP address (Apple TV: Settings › Network) and search again. A fixed IP for the Apple TV in your router settings avoids problems later.
 
-## Link preview for texts
+Pairing keys are saved in `~/.pyatv.conf`. The chosen Apple TV is saved in `~/.atv-remote.json`.
 
-`index.html` has link-preview tags so a texted link shows the invitation picture (`assets/share-invite.png`) with a title and date. These tags are plain text, not read from `config.js`. If the party details change, update the tags in `index.html` and replace the picture with a new screenshot of `invite.html`.
+## Voice commands
+
+Say it naturally. Examples:
+
+| Say | Does |
+| --- | --- |
+| "Open Netflix", "Put on TSN", "Disney Plus" | Opens the app |
+| "Open YouTube" | Opens any installed app by name |
+| "Pause", "Play", "Stop", "Next episode" | Playback |
+| "Skip ahead 30 seconds", "Go back 10 seconds", "Rewind 2 minutes" | Seek |
+| "Start over" | Back to the beginning |
+| "Volume up 3", "Louder", "Turn it down", "Mute" | Volume |
+| "Up", "Down 3", "Move right twice", "Select", "Go back", "Home" | Navigate |
+| "Search for Bluey on Netflix" | Opens Netflix and types "Bluey" into its search box |
+| "Type Maple Leafs" | Types into the open text box |
+| "What's playing?" | Reads the title |
+| "Turn off the TV", "Turn on" | Sleep / wake |
+| "Go home then open Prime Video" | Chains commands |
+
+Notes:
+- Typing only works when a search or text box is open on the TV. If an app opens to its home page, open its search screen and say "type …".
+- Volume works if the Apple TV controls your TV's volume (Apple TV: Settings › Remotes and Devices › Volume Control).
+- Voice recognition is Chrome's own (Google). It needs an internet connection.
+
+## Change the service tiles
+
+Edit `remote/services.py`. Each service lists app bundle IDs to try first and words to match against the names of installed apps. Fibe TV and TSN are found by name. Add a tile colour for a new service in `web/app.css` (`.svc-<id>`).
+
+## Try it without an Apple TV
+
+```
+python3 -m remote --demo
+```
+
+Open `http://localhost:8080`. Commands are logged in the terminal instead of sent to a TV.
+
+## Tests
+
+```
+python3 -m pip install pytest
+python3 -m pytest
+```
+
+## Files
+
+- `remote/commands.py`: turns phrases into actions.
+- `remote/backend.py`: talks to the Apple TV (pyatv), plus the demo device.
+- `remote/server.py`: web server and JSON API.
+- `remote/services.py`: the six service tiles.
+- `web/`: the tablet app (HTML, CSS, JS, install manifest).
+- `scripts/`: Termux setup and start scripts.

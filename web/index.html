@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Remote</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2.5"/><path d="M8 20.5h8"/></symbol>
+      <symbol id="i-playpause" viewBox="0 0 24 24"><path class="fill" d="M3.5 6.2v11.6c0 .8.9 1.3 1.6.8l8.4-5.8c.6-.4.6-1.2 0-1.6L5.1 5.4c-.7-.5-1.6 0-1.6.8Z"/><path d="M16.5 6v12M20.5 6v12"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M6.5 4.8v14.4c0 1 1.1 1.6 1.9 1l11-7.2c.7-.5.7-1.5 0-2l-11-7.2c-.8-.6-1.9 0-1.9 1Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect class="fill" x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect class="fill" x="14" y="4" width="4.5" height="16" rx="1.4"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="2.5"/><path d="M6 9.5h.01M9.3 9.5h.01M12.6 9.5h.01M15.9 9.5h.01M18 9.5h.01M6 12.5h.01M9.3 12.5h.01M12.6 12.5h.01M15.9 12.5h.01M18 12.5h.01M8 15.5h8"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8.5"/><path d="M6.6 6.6a7.6 7.6 0 1 0 10.8 0"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.4A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.7 7.7 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.4h4l.4-2.4a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4-2-1.6Z"/></symbol>
+      <symbol id="i-back10" viewBox="0 0 24 24"><path d="M3.8 12a8.2 8.2 0 1 0 2.6-6"/><path d="M6.4 1.8v4.2h4.2"/></symbol>
+      <symbol id="i-fwd10" viewBox="0 0 24 24"><path d="M20.2 12a8.2 8.2 0 1 1-2.6-6"/><path d="M17.6 1.8v4.2h-4.2"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path class="fill" d="M4 9.5h3.2L12 5.2v13.6l-4.8-4.3H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="3.5"/><circle class="fill" cx="7.5" cy="7.5" r="2"/><rect x="3" y="13" width="18" height="7" rx="3.5"/><circle class="fill" cx="16.5" cy="16.5" r="2"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+      <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+      <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <header class="top">
+      <button class="device" id="deviceBtn" aria-label="Apple TV settings">
+        <span class="dot" id="dot"></span>
+        <span class="device-text">
+          <span class="device-name" id="deviceName">Apple TV</span>
+          <span class="device-sub" id="deviceSub">Connecting…</span>
+        </span>
+      </button>
+
+      <div class="now" id="now" hidden>
+        <div class="art" id="art"><img id="artImg" alt=""></div>
+        <div class="now-text">
+          <div class="now-title" id="nowTitle"></div>
+          <div class="now-sub" id="nowSub"></div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+        </div>
+        <div class="now-times"><span id="nowPos"></span><span id="nowLeft"></span></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" data-key="control_center" aria-label="Control Center"><svg><use href="#i-cc"/></svg></button>
+        <button class="icon-btn" id="powerBtn" aria-label="Power"><svg><use href="#i-power"/></svg></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel control">
+        <div class="mode-row">
+          <div class="segmented" role="tablist">
+            <button class="seg active" data-mode="touch" role="tab">Touch</button>
+            <button class="seg" data-mode="dpad" role="tab">Buttons</button>
+          </div>
+          <span class="hint" id="padHint">Swipe to move · Tap to select · Hold for more</span>
+        </div>
+
+        <div class="pad-wrap">
+          <div class="touchpad" id="touchpad">
+            <div class="touch-dot" id="touchDot"></div>
+            <div class="pad-arrow up" id="arrowUp"><svg><use href="#i-chev-up"/></svg></div>
+            <div class="pad-arrow down" id="arrowDown"><svg><use href="#i-chev-down"/></svg></div>
+            <div class="pad-arrow left" id="arrowLeft"><svg><use href="#i-chev-left"/></svg></div>
+            <div class="pad-arrow right" id="arrowRight"><svg><use href="#i-chev-right"/></svg></div>
+          </div>
+          <div class="dpad" id="dpad" hidden>
+            <button class="dp up" data-repeat="up" aria-label="Up"><svg><use href="#i-chev-up"/></svg></button>
+            <button class="dp right" data-repeat="right" aria-label="Right"><svg><use href="#i-chev-right"/></svg></button>
+            <button class="dp down" data-repeat="down" aria-label="Down"><svg><use href="#i-chev-down"/></svg></button>
+            <button class="dp left" data-repeat="left" aria-label="Left"><svg><use href="#i-chev-left"/></svg></button>
+            <button class="dp-center" id="okBtn" aria-label="Select">OK</button>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="round" data-key="menu" aria-label="Back"><svg><use href="#i-back"/></svg><span>Back</span></button>
+          <button class="round" id="homeBtn" aria-label="Home"><svg><use href="#i-tv"/></svg><span>Home</span></button>
+          <button class="round" data-key="play_pause" aria-label="Play or pause"><svg><use href="#i-playpause"/></svg><span>Play</span></button>
+          <button class="round" id="kbBtn" aria-label="Keyboard"><svg><use href="#i-keyboard"/></svg><span>Type</span></button>
+        </div>
+      </section>
+
+      <section class="side">
+        <div class="panel watch">
+          <div class="panel-head"><h2>Watch</h2><button class="link" data-key="app_switcher"><svg><use href="#i-apps"/></svg>Recent apps</button></div>
+          <div class="services" id="services"></div>
+        </div>
+
+        <div class="panel playback">
+          <div class="transport">
+            <button class="t-btn" data-skip="-10" aria-label="Back 10 seconds"><svg><use href="#i-back10"/></svg><span class="t-num">10</span></button>
+            <button class="t-btn big" id="playBtn" data-key="play_pause" aria-label="Play or pause"><svg><use href="#i-play" id="playIcon"/></svg></button>
+            <button class="t-btn" data-skip="10" aria-label="Forward 10 seconds"><svg><use href="#i-fwd10"/></svg><span class="t-num">10</span></button>
+          </div>
+          <div class="volume">
+            <button class="v-btn" data-volume="down" aria-label="Volume down"><svg><use href="#i-minus"/></svg></button>
+            <svg class="v-icon"><use href="#i-speaker"/></svg>
+            <button class="v-btn" data-volume="up" aria-label="Volume up"><svg><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+
+        <button class="mic" id="micBtn" aria-label="Voice control">
+          <span class="mic-orb"><svg><use href="#i-mic"/></svg></span>
+          <span class="mic-text"><strong>Ask</strong><span>“Open Netflix” · “Pause” · “Search Bluey”</span></span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Voice -->
+  <div class="sheet-bg voice" id="voice" hidden>
+    <div class="voice-box">
+      <div class="orb" id="orb"><span></span><span></span><span></span></div>
+      <div class="heard" id="heard">Listening…</div>
+      <div class="reply" id="reply"></div>
+      <form class="voice-type" id="voiceForm" hidden>
+        <input id="voiceInput" autocomplete="off" placeholder="Type or tap the keyboard’s mic">
+        <button class="pill" type="submit">Go</button>
+      </form>
+      <div class="suggest" id="suggest">
+        <span>Open Disney Plus</span><span>Skip ahead 30 seconds</span><span>Search for Bluey on Netflix</span><span>Volume up 3</span><span>Put on TSN</span><span>Turn off the TV</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard -->
+  <div class="sheet-bg" id="keyboard" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h2>Type on TV</h2><button class="icon-btn" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <p class="muted" id="kbNote">Text appears on the TV as you type. The keyboard’s mic button lets you dictate.</p>
+      <div class="kb-row">
+        <input id="kbInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search">
+        <button class="pill ghost" id="kbClear">Clear</button>
+      </div>
+      <div class="kb-actions">
+        <button class="pill" id="kbDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / pairing -->
+  <div class="sheet-bg" id="settings" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h2>Apple TV</h2><button class="icon-btn" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+
+      <div id="setStatus" class="status-card"></div>
+
+      <div id="setFind">
+        <h3>Find your Apple TV</h3>
+        <p class="muted">The Apple TV must be on, on the same Wi-Fi, and showing its Home screen.</p>
+        <div class="kb-row">
+          <input id="ipInput" inputmode="decimal" placeholder="IP address (optional), e.g. 192.168.1.40">
+          <button class="pill" id="scanBtn">Search</button>
+        </div>
+        <p class="muted small">Find the IP on the TV: Settings › Network. Use it if search finds nothing.</p>
+        <div id="devices" class="devices"></div>
+      </div>
+
+      <div id="setPin" hidden>
+        <h3 id="pinTitle">Enter code</h3>
+        <p class="muted" id="pinMsg"></p>
+        <input id="pinInput" class="pin" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="••••">
+        <div class="kb-actions"><button class="pill ghost" id="pinCancel">Cancel</button><button class="pill" id="pinOk">Pair</button></div>
+      </div>
+
+      <div class="set-foot">
+        <button class="pill ghost danger" id="forgetBtn">Forget this Apple TV</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
